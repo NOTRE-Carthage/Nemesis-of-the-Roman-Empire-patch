@@ -1,0 +1,4 @@
+# launcher files: sha256 and name. boot.ps1 downloads every file listed here that changed.
+4f25df49d91349e33bc19f7df6c8bb1734780768f220de6c3fe2457f119b818a boot.ps1
+576b0fb5daa6a90d33fbfd780e19a65bf0efb0a90c5998f50f48e4512b9946b0 launcher.ps1
+70c8714c109cc7e41d11120d7211c682c0435c46e44db407b3be7129ca6a01f3 launcher.xaml
