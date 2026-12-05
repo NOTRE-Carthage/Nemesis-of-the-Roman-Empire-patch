@@ -1,0 +1,5 @@
+# launcher files: sha256 and name. boot.ps1 downloads every file listed here that changed.
+76490ca5b5caa4620538a44647427dc715bed485331d8b5703226d83c0de06bb Nemesis.ico
+a42e69d02ededc3b9a7c99ad8905643b763aa9486d3d1785e05167c2bd14c1e8 boot.ps1
+f5c3d0f98b8f080f7b0123327dc5b2bfc6a66c98aa019f147d6b2e786122f4a4 launcher.ps1
+7168fb4614bfdd19d1a882f7b0beb4d5aa54dc7f81ec2da4c1128847828912f0 launcher.xaml
