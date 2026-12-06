@@ -210,21 +210,30 @@ $VerFile   = Join-Path $L 'installed.txt'
 $ManFile   = Join-Path $L 'manifest.txt'
 $RemVerFile = Join-Path $L 'remote_version.txt'
 $NewsFile  = Join-Path $L 'news.txt'
-$script:Remote = 0
-$script:Local = 0
+$script:Remote = [decimal]0
+$script:Local = [decimal]0
 $script:Manifest = $null
 $script:State = ''
 
-function Read-Int([string]$path) {
-    if (Test-Path -LiteralPath $path) { $t = ([IO.File]::ReadAllText($path)).Trim(); if ($t -match '^\d+$') { return [int]$t } }
-    return 0
+# Versions are written like 0.027 (v0.027). An old plain number N (e.g. 27) means 0.0NN.
+$Inv = [Globalization.CultureInfo]::InvariantCulture
+function To-Ver([string]$t) {
+    $t = $t.Trim().TrimStart('v', 'V')
+    if ($t -match '^\d+$') { return [decimal]::Parse($t, $Inv) / 1000 }
+    if ($t -match '^\d+\.\d+$') { return [decimal]::Parse($t, $Inv) }
+    return [decimal]0
+}
+function Ver-Text([decimal]$v) { return 'v' + $v.ToString('0.000', $Inv) }
+function Read-Ver([string]$path) {
+    if (Test-Path -LiteralPath $path) { return To-Ver ([IO.File]::ReadAllText($path)) }
+    return [decimal]0
 }
 
 function Refresh-Remote {
     try {
         $v = (Get-Text ($Raw + 'version.txt')).Trim()
         $m = Get-Text ($Raw + 'manifest.txt')
-        if ($v -match '^\d+$') { [IO.File]::WriteAllText($RemVerFile, $v) }
+        if ((To-Ver $v) -gt 0) { [IO.File]::WriteAllText($RemVerFile, $v) }
         [IO.File]::WriteAllText($ManFile, $m, [Text.Encoding]::UTF8)
         try { [IO.File]::WriteAllText($NewsFile, (Get-Text ($Raw + 'news.txt')), [Text.Encoding]::UTF8) } catch {}
         return $true
@@ -232,10 +241,10 @@ function Refresh-Remote {
 }
 
 function Decide {
-    $script:Remote = Read-Int $RemVerFile
-    $script:Local = Read-Int $VerFile
+    $script:Remote = Read-Ver $RemVerFile
+    $script:Local = Read-Ver $VerFile
     if ($UI) {
-        $UI.Version.Text = "Installed version: $($script:Local)     Newest version: $($script:Remote)"
+        $UI.Version.Text = "Installed version: $(if ($script:Local -gt 0) { Ver-Text $script:Local } else { '-' })     Newest version: $(Ver-Text $script:Remote)"
         if (Test-Path -LiteralPath $NewsFile) { $UI.News.Text = [IO.File]::ReadAllText($NewsFile, [Text.Encoding]::UTF8) }
     }
     if (-not (Test-Path -LiteralPath $ManFile)) {
@@ -243,7 +252,7 @@ function Decide {
         return
     }
     if ($script:Remote -gt $script:Local) {
-        Set-State 'Update' "Version $($script:Remote) is available. Press Update."
+        Set-State 'Update' "Version $(Ver-Text $script:Remote) is available. Press Update."
         return
     }
     $script:Manifest = Read-Manifest ([IO.File]::ReadAllText($ManFile, [Text.Encoding]::UTF8))
@@ -270,13 +279,13 @@ function Set-State([string]$state, [string]$msg) {
 function Do-Update([bool]$repair) {
     if (Game-Running) { Ask "Close the game first.`nЗатвори играта първо."; return }
     $zip = Join-Path $L 'Nemesis_update.zip'
-    $zipVer = Read-Int (Join-Path $L 'zip_version.txt')
+    $zipVer = Read-Ver (Join-Path $L 'zip_version.txt')
     if (-not (Test-Path -LiteralPath $zip) -or $zipVer -ne $script:Remote -or -not $repair) {
         Get-Download $ZipUrl $zip 'Downloading update'
-        [IO.File]::WriteAllText((Join-Path $L 'zip_version.txt'), [string]$script:Remote)
+        [IO.File]::WriteAllText((Join-Path $L 'zip_version.txt'), $script:Remote.ToString('0.000', $Inv))
     }
     Unpack-Update $zip
-    [IO.File]::WriteAllText($VerFile, [string]$script:Remote)
+    [IO.File]::WriteAllText($VerFile, $script:Remote.ToString('0.000', $Inv))
     if ($repair -and $script:LastCheck) { Move-Extras $script:LastCheck.Extra }
     Decide
     if ($repair -and $script:State -eq 'Repair') {
