@@ -209,6 +209,7 @@ function Game-Running { return [bool](Get-Process -Name 'tpw' -ErrorAction Silen
 $VerFile   = Join-Path $L 'installed.txt'
 $ManFile   = Join-Path $L 'manifest.txt'
 $RemVerFile = Join-Path $L 'remote_version.txt'
+$StampFile = Join-Path $L 'installed_manifest.txt'   # hash of the official list the game files last matched
 $NewsFile  = Join-Path $L 'news.txt'
 $script:Remote = [decimal]0
 $script:Local = [decimal]0
@@ -240,6 +241,18 @@ function Refresh-Remote {
     } catch { return $false }
 }
 
+# Hash of the official list (comment lines ignored). A new list under the same version = a fix of that version.
+function Man-Hash([string]$text) {
+    $lines = @($text -split "`r?`n" | Where-Object { $_ -and -not $_.StartsWith('#') })
+    $sha = [Security.Cryptography.SHA256]::Create()
+    $h = $sha.ComputeHash([Text.Encoding]::UTF8.GetBytes(($lines -join "`n")))
+    return ([BitConverter]::ToString($h) -replace '-', '').ToLower()
+}
+function Read-Stamp {
+    if (Test-Path -LiteralPath $StampFile) { return ([IO.File]::ReadAllText($StampFile)).Trim() }
+    return ''
+}
+
 function Decide {
     $script:Remote = Read-Ver $RemVerFile
     $script:Local = Read-Ver $VerFile
@@ -255,9 +268,18 @@ function Decide {
         Set-State 'Update' "Version $(Ver-Text $script:Remote) is available. Press Update."
         return
     }
-    $script:Manifest = Read-Manifest ([IO.File]::ReadAllText($ManFile, [Text.Encoding]::UTF8))
+    $manText = [IO.File]::ReadAllText($ManFile, [Text.Encoding]::UTF8)
+    $script:Manifest = Read-Manifest $manText
+    $script:ManHash = Man-Hash $manText
     $r = Check-Files $script:Manifest
     $script:LastCheck = $r
+    if ($r.Bad.Count -eq 0 -and $r.Extra.Count -eq 0) {
+        if ((Read-Stamp) -ne $script:ManHash) { [IO.File]::WriteAllText($StampFile, $script:ManHash) }
+    } elseif ($script:Local -gt 0 -and (Read-Stamp) -ne $script:ManHash) {
+        # same version number, but the official list changed since this game was last correct: a fix
+        Set-State 'Update' "A fix for $(Ver-Text $script:Remote) is available. Press Update."
+        return
+    }
     if ($r.Bad.Count -gt 0 -or $r.Extra.Count -gt 0) {
         $msg = "Your game files do not match the official version ($($r.Bad.Count) changed or missing, $($r.Extra.Count) extra). Press Repair."
         Set-State 'Repair' $msg
@@ -287,6 +309,7 @@ function Do-Update([bool]$repair) {
     Unpack-Update $zip
     [IO.File]::WriteAllText($VerFile, $script:Remote.ToString('0.000', $Inv))
     if ($repair -and $script:LastCheck) { Move-Extras $script:LastCheck.Extra }
+    if (Test-Path -LiteralPath $ManFile) { [IO.File]::WriteAllText($StampFile, (Man-Hash ([IO.File]::ReadAllText($ManFile, [Text.Encoding]::UTF8)))) }
     Decide
     if ($repair -and $script:State -eq 'Repair') {
         $r = $script:LastCheck
