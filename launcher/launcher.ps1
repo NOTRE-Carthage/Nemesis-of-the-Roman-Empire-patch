@@ -302,15 +302,22 @@ function Do-Update([bool]$repair) {
     if (Game-Running) { Ask "Close the game first.`nЗатвори играта първо."; return }
     $zip = Join-Path $L 'Nemesis_update.zip'
     $zipVer = Read-Ver (Join-Path $L 'zip_version.txt')
+    $fresh = $false
     if (-not (Test-Path -LiteralPath $zip) -or $zipVer -ne $script:Remote -or -not $repair) {
         Get-Download $ZipUrl $zip 'Downloading update'
         [IO.File]::WriteAllText((Join-Path $L 'zip_version.txt'), $script:Remote.ToString('0.000', $Inv))
+        $fresh = $true
     }
     Unpack-Update $zip
     [IO.File]::WriteAllText($VerFile, $script:Remote.ToString('0.000', $Inv))
     if ($repair -and $script:LastCheck) { Move-Extras $script:LastCheck.Extra }
-    if (Test-Path -LiteralPath $ManFile) { [IO.File]::WriteAllText($StampFile, (Man-Hash ([IO.File]::ReadAllText($ManFile, [Text.Encoding]::UTF8)))) }
     Decide
+    if ($script:State -in 'Repair', 'Update' -and -not $fresh) {
+        # the saved zip did not help (a fix of the same version was uploaded): download it again
+        Get-Download $ZipUrl $zip 'Downloading update'
+        Unpack-Update $zip
+        Decide
+    }
     if ($repair -and $script:State -eq 'Repair') {
         $r = $script:LastCheck
         $names = ($r.Bad + $r.Extra | Select-Object -First 15) -join "`n"
