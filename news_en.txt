@@ -1,0 +1,95 @@
+v0.042
+- Languages: Bulgarian, English and Russian. Choose with the flags at the top right of the launcher; the game starts in the chosen language (menus, units, help, tips).
+- English and Russian title picture: "OF THE ROMAN EMPIRE" now has gold letters like NEMESIS.
+- New launcher: NOTRE Classic (this version) and NOTRE Legacy (coming soon) - choose with the cards on the left. New look, the game's coin, a new icon for the shortcut and the taskbar.
+
+v0.041
+- Fixed crash: Restart from the full map view (Space).
+- Fixed crash in long games (original game bug): when the only warrior of a group died at the wrong moment.
+- Fixed crash: a settlement timer could run while the game was loading or closing.
+
+v0.040
+- Random maps 3v3: the minimum free distance between buildings is now 1000 (was 1500). With 1500 a medium 3v3 map had no room for all buildings and about 9 outposts were missing; now 34-38 buildings are placed. All other formats keep 1500.
+
+v0.039
+- Fix (13.12): a scenario started from the editor no longer leaves the game at the low menu resolution (single player stayed low afterwards and changing the resolution closed the game).
+- Fixed: single player sometimes closed when leaving a game (Menu - Exit - Yes) instead of returning to the main menu.
+- The editor is fixed: the bars and the brush panel are in the right places, and the minimap shows the map (it was black).
+- Random maps: buildings no longer stand on mountains. Mountains are cut around villages, outposts, strongholds and starting villages; the rest of the mountains stay.
+- M key: with one of your buildings selected, M gives the building's command (Iberian barracks: Militia) instead of opening the minimap.
+
+v0.038
+- Desync: the game no longer stops at once. All computers detect it at the same time, reset the checks after 2 seconds and the game goes on. The usual message appears only if the difference keeps coming back (3 times in about 5 minutes).
+- The cursor no longer lags when dragging a selection box (laptops with a lower resolution than the screen's).
+- Medium maps: 3v3 35-40, 4v4 40-45 buildings in total (1v1 20-25 and 2v2 25-30 unchanged).
+- Each player's villages and outposts are at random places in their whole territory, at least 1500 units apart.
+- All planned buildings are placed (before, a village or an outpost was sometimes missing and the teams were not equal).
+- If a player has one village more than the others, it is further out, towards the edge of their territory.
+- Large maps (option "Symmetric maps"): the same rules as medium maps, with 4 times more buildings and a shared area in the middle.
+
+v0.037
+- New pictures on the Space map for 9 items: rock, pile of rocks, dry tree, stump, oak stump, witch's hut, both fountains and the small well. Bigger and clearer, with a frame. Trees no longer cover them; villages, outposts and strongholds stay on top.
+
+v0.036
+- New random map generator (option "Symmetric maps"):
+  players always take the corners; with 2 teams they are on opposite sides;
+  free-for-all with 5+ players - in a circle.
+- 3v3: 4 different position layouts (one is picked at random); in the top/bottom layout there are 1-2 forts between the front players.
+- Each player's starting village is beside the stronghold (not behind it and not towards the centre).
+- Medium maps: 1v1 20-25, 2v2 25-30, 3v3 30-35, 4v4 35-40 buildings in total (strongholds, starting villages, villages, outposts).
+- Every player gets the same number of villages and outposts (at most 1 difference), teams exactly the same.
+- Buildings are spread evenly, with no buildings very close together and no large empty areas.
+- Strongholds see further (walls and gates: 900 instead of 600) - a besieging catapult is now visible.
+- The quick icons on the left (Ctrl+1 ... Ctrl+0) are 10 instead of 5.
+- Single player: no spectator option.
+- Spectator: zooming with the mouse wheel is removed.
+
+v0.035
+- Minimap: when closed with M its picture no longer stays on the terrain.
+- Production queue: only the owner of the building can cancel. For the spectator the pictures are just pictures.
+
+v0.034
+- Menus have the same proportions on every monitor; the resolution applies to the game itself.
+- Main menu: a new, higher quality picture and a new layout.
+- Settings: the resolutions are sorted.
+- Spectator: no black flicker when zooming with the mouse wheel.
+- Spectator: cannot cancel other players' production (also when not the host).
+
+v0.033
+- Chat: the player's name is in their colour (spectators in white). Spectators can write again.
+- Spectator: zoom in/out with the mouse wheel (the Z key is removed).
+- The zoomed-out camera no longer "floats" when moving.
+- Carthage, barracks: Libyan Footman is on the S key.
+- The player colours are again the 12 original ones.
+
+v0.032
+- The spectator's zoomed-out camera works on large monitors too (2560x1440, 4K) without stripes.
+- The top bar covers the whole screen when zoomed out.
+- Settings: only the resolutions that fit the monitor are shown.
+
+v0.031
+- Fixed: the game closed when a spectator clicked the queue in a barracks.
+- The spectator's zoomed-out camera (Z) is now smooth, with no terrain flicker.
+
+v0.030
+- Spectator: the Z key zooms the camera out (1x, 1.5x, 2x).
+- New resolutions: 2560x1600, 1440x900, 3440x1440, 2560x1080.
+- Fixed: with Windows scaling (125%, 150%) the selection box did not follow the mouse.
+
+v0.029
+- Fixed: "The game is out of sync" when there is a spectator in the game.
+- The spectator sees through the eyes of all players and can no longer give orders.
+- Right click on the minimap: the selected troops go there.
+- Minimap: no black dots, and it shows correctly after a restart.
+
+v0.028
+- The spectator no longer takes a player's place: 12 players + spectators.
+- The spectator is not shown in F4, the statistics and diplomacy, and has no colour.
+- The spectator sees everything in every player's buildings (population, gold, food, production).
+- Victory now checks all 12 players (before, players 9-12 were not counted).
+
+v0.027
+- Minimap with M (bottom right), can be enlarged from its top left corner.
+- Spectators in multiplayer games (up to 4).
+
+The game starts only through this launcher.
