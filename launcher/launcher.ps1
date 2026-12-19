@@ -408,7 +408,7 @@ function Decide {
     $script:LastCheck = $r
     if ($r.Bad.Count -eq 0 -and $r.Extra.Count -eq 0) {
         if ((Read-Stamp) -ne $script:ManHash) { [IO.File]::WriteAllText($StampFile, $script:ManHash) }
-    } elseif ($script:Local -gt 0 -and (Read-Stamp) -ne $script:ManHash) {
+    } elseif ($r.Bad.Count -gt 0 -and $script:Local -gt 0 -and (Read-Stamp) -ne $script:ManHash) {
         # same version number, but the official list changed since this game was last correct: a fix
         Set-State 'Update' ((T 'Fix') -f (Ver-Text $script:Remote))
         return
@@ -479,6 +479,11 @@ function Do-Update([bool]$repair) {
         # the saved zip did not help (a fix of the same version was uploaded): download it again
         Get-Download (Zip-Url) $zip (T 'Downloading')
         Unpack-Update $zip
+        Decide
+    }
+    if ($script:State -eq 'Repair' -and $script:LastCheck -and $script:LastCheck.Bad.Count -eq 0) {
+        # every official file is right, only files that are not on the list are left: move them aside (like Repair)
+        Move-Extras $script:LastCheck.Extra
         Decide
     }
     if ($repair -and $script:State -eq 'Repair') {
