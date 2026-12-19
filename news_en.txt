@@ -1,3 +1,12 @@
+v0.045
+- Game end: when the last enemy is eliminated, the players still standing win, the victory screen appears and the game ends. Spectators are no longer counted as players.
+- Replays now play back correctly - no more freezing or desyncs. Watching a replay shows the whole map, + / - change the speed.
+- Tooltips like in Imperivm: hold the mouse on a button for half a second and its description appears in a see-through black box next to it.
+- Unit skills (top panel, "Skills"): point at a skill to see what it does.
+- Bulgarian help, skills list: "Mass damage" and "Penetrating attack" completed, mistakes fixed.
+- Sound: the same voice or sound no longer plays twice at the same time (when spamming orders).
+- Single player spectator: the eye takes you out of your row in the lobby, like in multiplayer.
+
 v0.044
 - Spectator in single player: the eye button in the lobby (1/1). Add computer players and press Start - you only watch. + / - (also on the number pad) change the speed from x0.5 to x8. Restart, save and load keep the spectator mode.
 - The spectator (single player and multiplayer) sees the whole map without fog - for the spectator only, the game itself is unchanged. Click any player's building to see its buttons and upgrades, but nothing can be pressed. No speed change in multiplayer.
