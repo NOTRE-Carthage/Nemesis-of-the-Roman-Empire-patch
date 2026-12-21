@@ -1,3 +1,8 @@
+v0.046
+- Random maps: every player gets at least one extra village; 2v2 maps have 8-10 villages in total.
+- Pings on the map (Space): three coins at the top right - "!", attack and defense. Click a coin, then a spot on the map - you and your teammates see the ping for 2 minutes. "Clear" removes all pings from your map.
+- Spoils of War (Carthage arena): text fixed - it gives 50 gold, not 100.
+
 v0.045
 - Game end: when the last enemy is eliminated, the players still standing win, the victory screen appears and the game ends. Spectators are no longer counted as players.
 - Replays now play back correctly - no more freezing or desyncs. Watching a replay shows the whole map, + / - change the speed.
